@@ -1,3 +1,7 @@
 Welcome to the freemocap wiki!
 
-Just poking things for now 😅
+....I haven't made it yet 😅
+
+Check back soon!!
+
+✨💀✨
