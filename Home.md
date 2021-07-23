@@ -69,7 +69,7 @@ import numpy as np
 from pathlib import Path 
 import matplotlib.pyplot as plt
 
-sessionPath = Path(r'C:\Users\Rontc\Documents\GitHub\FreeMocap_Data\sesh_21-07-18_170130') #replace this will path to the unzipped session data folder
+sessionPath = Path([insert_path_here]) #replace this with path to the unzipped session data folder, e.g. Path(r'C:/Users/Me/session_data_folder')
 dataArrayPath = sessionPath / 'DataArrays'
 
 skel_fr_mar_dim = np.load(dataArrayPath / 'openPoseSkel_3d.npy') #load 3d open pose data
@@ -97,5 +97,5 @@ ax.set_xlim(mx - axRange, mx + axRange)
 ax.set_ylim(my - axRange, my + axRange)
 ax.set_zlim(mz - axRange, mz + axRange)
 plt.show()
-   #You did it!
+#You did it!
 ```
