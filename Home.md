@@ -34,6 +34,57 @@ Here's the structure of the sample data folder -
     - Camera calibration information (i.e. Camera 6 degree of freedom position (3 translation, 3 rotation) and camera projection matrices too, I think)
  * sesh_21-07-20_165209_config.yaml 
     - Configuration file for this session, contains paths and stuff (maybe problematically linked to the computer that recorded the data? )
+ * sesh_21-07-20_165209_outVid.mp4
+    - ✨💀✨
 
 
+## Data Arrays (i.e. the good stuff!)
 
+The `/DataArrays/` folder contains `.npy` files, each of which holds a numpy array with the 2d or 3d data used in this recording session. The format between the data from different source (e.g. openPose and DeepLabCut) is conserved, so similar code can be used to access/visualize the data from disparate sources (this practice will make it easy for use to add other tracking software later, hopefully). 
+
+ * 2D data is in a 4-D numpy array with the following format
+   - `{dataSource}_nCams_nFrames_nImgPts_XYC` where the underscores define the axes of the array 
+      - axis 0 = number of cameras
+      - axis 1 = number of recorded Frames
+      - axis 2 = number of tracked image points
+      - axis 3 = dimention - pixelX, pixelY, Confidence (between 0 and 1, where 1 is a high quality tracked point)
+   e.g. you can access the X data  from Camera1 on frame#42 for tracked image point #12 from the OpenPose tracker via - 
+      - `openPose_nCams_nFrames_nImgPts_XYC[1,42,12,0]`
+
+ * 3D data is in a 3-D numpy arrwy with the following format
+    - `{dataSource}_fr_mar_dim` where the underscores define the axes of the array 
+      - axis 1 = number of recorded Frames
+      - axis 2 = number of tracked image points
+      - axis 3 = dimention - [X, Y, Z]
+   e.g. you can access the X data  from frame#42 for tracked image point #12 from the OpenPose tracker via - 
+      - `skel_fr_mar_dim[42,12,0]`
+
+
+Here's a very simple script to plot all the 3d skeleton (openpose) points as a 3d scatter plot on a single frame (`frameNum = 200`)
+
+NOTE - I'm in a rush today, so I don't have time to check this code to my satisfaction, but hopefully it helps you catch the vibe!
+
+```python
+   import numpy as np
+   from pathlib import Path 
+   import matplotlib.pyplot as plt
+
+   sessionPath = Path([path to session folder]) #replace this will path to the unzipped session data folder
+   dataArrayPath = sessionPath / 'DataArrays'
+
+   skel_fr_mar_dim = np.load(dataArrayPath / 'openPoseSkel_3d.npy') #load 3d open pose data
+
+   #openPoseData_nCams_nFrames_nImgPts_XYC = np.load(dataArrayPath / 'openPoseData_2d.npy') #2d data too, if you're into that
+
+   frameNum = 200 #just pulling out the data from frame 200 here
+
+   sk_x = skel_fr_mar_dim[frameNum, :, 0]  # skeleton x data
+   sk_y = skel_fr_mar_dim[frameNum, :, 1]  # skeleton y data
+   sk_z = skel_fr_mar_dim[frameNum, :, 2]  # skeleton z data
+
+   fig = plt.figure()
+   plt.scatter3D(sk_x, sk_y, sk_z, marker=".", color="k", s=4.0)
+   plt.show()
+
+   #You did it!
+```
