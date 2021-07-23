@@ -65,26 +65,37 @@ Here's a very simple script to plot all the 3d skeleton (openpose) points as a 3
 NOTE - I'm in a rush today, so I don't have time to check this code to my satisfaction, but hopefully it helps you catch the vibe!
 
 ```python
-   import numpy as np
-   from pathlib import Path 
-   import matplotlib.pyplot as plt
+import numpy as np
+from pathlib import Path 
+import matplotlib.pyplot as plt
 
-   sessionPath = Path([path to session folder]) #replace this will path to the unzipped session data folder
-   dataArrayPath = sessionPath / 'DataArrays'
+sessionPath = Path(r'C:\Users\Rontc\Documents\GitHub\FreeMocap_Data\sesh_21-07-18_170130') #replace this will path to the unzipped session data folder
+dataArrayPath = sessionPath / 'DataArrays'
 
-   skel_fr_mar_dim = np.load(dataArrayPath / 'openPoseSkel_3d.npy') #load 3d open pose data
+skel_fr_mar_dim = np.load(dataArrayPath / 'openPoseSkel_3d.npy') #load 3d open pose data
 
-   #openPoseData_nCams_nFrames_nImgPts_XYC = np.load(dataArrayPath / 'openPoseData_2d.npy') #2d data too, if you're into that
+#openPoseData_nCams_nFrames_nImgPts_XYC = np.load(dataArrayPath / 'openPoseData_2d.npy') #2d data too, if you're into that
 
-   frameNum = 200 #just pulling out the data from frame 200 here
+frameNum = 200 #just pulling out the data from frame 200 here
 
-   sk_x = skel_fr_mar_dim[frameNum, :, 0]  # skeleton x data
-   sk_y = skel_fr_mar_dim[frameNum, :, 1]  # skeleton y data
-   sk_z = skel_fr_mar_dim[frameNum, :, 2]  # skeleton z data
+sk_x = skel_fr_mar_dim[frameNum, :, 0]  # skeleton x data
+sk_y = skel_fr_mar_dim[frameNum, :, 1]  # skeleton y data
+sk_z = skel_fr_mar_dim[frameNum, :, 2]  # skeleton z data
 
-   fig = plt.figure()
-   plt.scatter3D(sk_x, sk_y, sk_z, marker=".", color="k", s=4.0)
-   plt.show()
+fig = plt.figure()
+ax = plt.axes(projection = '3d')
+ax.scatter3D(sk_x, sk_y, sk_z, marker=".", color="k", s=4.0)
 
+
+mx = np.nanmean(sk_x)
+my = np.nanmean(sk_y)
+mz = np.nanmean(sk_z)
+
+axRange = 500
+
+ax.set_xlim(mx - axRange, mx + axRange)
+ax.set_ylim(my - axRange, my + axRange)
+ax.set_zlim(mz - axRange, mz + axRange)
+plt.show()
    #You did it!
 ```
