@@ -1,19 +1,17 @@
-# FreeMoCap (FMC) Frequently Asked Questions
+## When will FreeMoCap Alpha launch?
 
-## When will FMC Alpha launch?
+## Does FreeMoCap run in real-time?
 
-## Does FMC run in real-time?
+## Does FreeMoCap work on pre-recorded videos?
 
-## Does FMC work on pre-recorded videos?
+## What hardware does FreeMoCap require?
 
-## What hardware does FMC require?
+## How many cameras do you need to run FreeMoCap ?
 
-## How many cameras do you need to run FMC?
+## What OS does FreeMoCap run on?
 
-## What OS does FMC run on?
+## What data types does FreeMoCap output?
 
-## What data types does FMC output?
+## Why does FreeMoCap have an AGPLv3 license?
 
-## Why does FMC have an AGPLv3 license?
-
-## How can I support the FMC Project?
+## How can I support the FreeMoCap Project?
