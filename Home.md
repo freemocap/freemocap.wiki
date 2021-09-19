@@ -17,7 +17,9 @@ This is the data used in this Twitter post - https://twitter.com/JonMatthis/stat
 The animation was generated with this code - https://github.com/jonmatthis/freemocap/blob/main/freemocap/play_skeleton_animation.py
 
 
-Here's the structure of the sample data folder - 
+Here's the structure of the sample data folder  - 
+
+NOTE - This iteration does not contain MediaPipe data, and some of the OpenPose output has been removed from this file to make the file size smaller)
 
  * /DLCData/
     -  Data from deeplabcut
