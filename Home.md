@@ -10,7 +10,7 @@ Check back soon!!
 
 # Sample Data 
 
-Download sample data from figshare here - [doi://10.6084/m9.figshare.15043605](doi://10.6084/m9.figshare.15043605)
+Download sample data from figshare here - https://doi.org/10.6084/m9.figshare.15043605.v1
 
 This is the data used in this Twitter post - https://twitter.com/JonMatthis/status/1417864732749582337
 
