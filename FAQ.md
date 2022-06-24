@@ -16,7 +16,7 @@ There are no hardware requirements to run FreeMoCap, but the more powerful CPU/G
 
 ## What OS does FreeMoCap run on?
 
-Currently, FreeMoCap only runs on Windows. Our Alpha release will have support for Windows, Mac and Windows.
+Currently, FreeMoCap only runs on Windows. Our Alpha release will have support for Windows, Mac and Linux.
 
 ## How many cameras do you need to run FreeMoCap?
 
